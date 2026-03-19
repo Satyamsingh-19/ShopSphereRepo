@@ -1,0 +1,5 @@
+package com.satyam.repo;
+
+public interface CartRepository {
+
+}

@@ -1,0 +1,42 @@
+package com.satyam.service;
+
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.satyam.dto.CartDto;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CartService {
+	
+	String URL="http://localhost:1998/cart/api/";
+	RestTemplate restTemplate=new RestTemplate();
+	
+	public boolean addToCart(String userEmail, String productId, int quantity) {
+		
+		CartDto cartDto=CartDto.builder()
+				.userEmail(userEmail)
+				.productId(productId)
+				.quantity(quantity).build();
+		
+		String API="addToCart";
+		
+		HttpEntity<CartDto> httpEntity=new HttpEntity<CartDto>(cartDto);
+		
+		ResponseEntity<Boolean> res=restTemplate.exchange(URL+API, HttpMethod.POST,httpEntity,Boolean.class);
+		
+		return res.getBody();
+		
+	}
+
+	public List<CartDto> getCart(String userEmail) {
+	
+		
+	}
+
+}

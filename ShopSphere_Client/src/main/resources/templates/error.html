@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - ShopSphere</title>
+    <style>
+        body{
+            margin:0;
+            font-family:Segoe UI,Arial;
+            background:#0f172a;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .card{
+            background:#020617;
+            padding:40px 60px;
+            border-radius:16px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,.6);
+            max-width:500px;
+        }
+        h1{
+            font-size:50px;
+            color:#ef4444;
+            margin-bottom:10px;
+        }
+        p{
+            color:#cbd5f5;
+            margin:20px 0;
+            font-size:18px;
+        }
+        a{
+            text-decoration:none;
+            padding:12px 26px;
+            border-radius:8px;
+            background:#2563eb;
+            color:white;
+            font-weight:bold;
+            transition:.3s;
+        }
+        a:hover{background:#1d4ed8}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>⚠</h1>
+        <h2>Oops 😕</h2>
+        <p th:text="${error}">Error message here</p>
+        <a href="/">Go Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+package com.satyam.entity;
+
+public class Cart {
+
+}

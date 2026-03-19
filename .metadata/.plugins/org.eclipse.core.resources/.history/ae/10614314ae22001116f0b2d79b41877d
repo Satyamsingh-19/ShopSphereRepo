@@ -1,0 +1,36 @@
+package com.satyam.service;
+
+import java.time.LocalDateTime;
+
+import org.springframework.stereotype.Service;
+
+import com.satyam.dto.CartDto;
+import com.satyam.entity.Cart;
+import com.satyam.repo.CartRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CartService {
+	private final CartRepository cartRepository;
+	
+	public boolean addToCart(CartDto cartDto) {
+		
+		CartDto cartDto2=cartRepository.findByProductId(cartDto.getProductId());
+		if(cartDto2==null) {
+		
+		Cart cart=Cart.builder()
+				.userEmail(cartDto.getUserEmail())
+				.productId(cartDto.getProductId())
+				.quantity(cartDto.getQuantity())
+				.addTime(LocalDateTime.now())
+				.build();
+		
+		cartRepository.save(cart);
+		
+		}
+		return true;
+	}
+
+}

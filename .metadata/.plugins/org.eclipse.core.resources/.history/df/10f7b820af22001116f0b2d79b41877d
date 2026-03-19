@@ -1,0 +1,48 @@
+package com.satyam.service;
+
+import java.time.LocalDateTime;
+
+import org.springframework.stereotype.Service;
+
+import com.satyam.dto.CartDto;
+import com.satyam.entity.Cart;
+import com.satyam.entity.Product;
+import com.satyam.entity.User;
+import com.satyam.repo.AuthRepository;
+import com.satyam.repo.CartRepository;
+import com.satyam.repo.ProductRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CartService {
+	private final CartRepository cartRepository;
+	private final ProductRepository  productRepository;
+	private final AuthRepository authRepository;
+	
+	public boolean addToCart(CartDto cartDto) {
+		
+		CartDto cartDto2=cartRepository.findByProductId(cartDto.getProductId());
+		Product product=productRepository.findById(cartDto.getProductId()).orElse(null);
+		if(product.getStock()<cartDto.getQuantity())return false;
+		
+		
+		if(cartDto2==null && cartDto2.getUserEmail()==cartDto.getUserEmail()) {
+		
+		Cart cart=Cart.builder()
+				.userEmail(cartDto.getUserEmail())
+				.productId(cartDto.getProductId())
+				.quantity(cartDto.getQuantity())
+				.addTime(LocalDateTime.now())
+				.build();
+		
+		cartRepository.save(cart);
+		
+		}else {
+			cartDto2.setQuantity(cartDto2.getQuantity()+cartDto.getQuantity());
+		}
+		return true;
+	}
+
+}

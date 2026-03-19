@@ -1,0 +1,5 @@
+package com.satyam.controller;
+
+public class ProductController {
+
+}

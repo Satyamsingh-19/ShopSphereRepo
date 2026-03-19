@@ -1,0 +1,16 @@
+package com.satyam.service;
+
+import org.springframework.stereotype.Service;
+
+import com.satyam.dto.ProductDto;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ProductService {public ProductDto getProduct(String productId) {
+		
+		return null;
+	}
+
+}

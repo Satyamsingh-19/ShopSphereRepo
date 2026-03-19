@@ -1,0 +1,9 @@
+package com.satyam.dto;
+
+public class CartDto {
+
+	private String userEmail;
+	private String productId;
+	private int quantity;
+	
+}

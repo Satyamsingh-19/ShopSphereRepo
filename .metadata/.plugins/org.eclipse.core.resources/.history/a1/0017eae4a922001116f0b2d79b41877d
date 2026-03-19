@@ -1,0 +1,20 @@
+package com.satyam.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CartService {
+	
+	String URL="http://localhost:1998/cart/api/";
+	RestTemplate restTemplate=new RestTemplate();
+	
+	public void addToCart(String userEmail, String productId, int quantity) {
+		
+		
+	}
+
+}

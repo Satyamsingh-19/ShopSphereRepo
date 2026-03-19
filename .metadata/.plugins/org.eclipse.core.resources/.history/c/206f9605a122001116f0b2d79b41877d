@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Orders</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .order-card {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .order-img img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .order-details {
+            margin-left: 20px;
+            flex: 1;
+        }
+
+        .order-details h3 {
+            margin: 0;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .quantity {
+            color: #555;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 50px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🛒 My Orders</h2>
+
+    <!-- Empty case -->
+    <div th:if="${#lists.isEmpty(orders)}" class="empty">
+        <p>No orders found 😢</p>
+    </div>
+
+    <!-- Orders list -->
+    <div th:each="order : ${orders}" class="order-card">
+
+        <!-- Product Image -->
+        <div class="order-img">
+            <img th:src="${order.imageUrl}" alt="product"/>
+        </div>
+
+        <!-- Details -->
+        <div class="order-details">
+
+            <h3 th:text="${order.productName}">Product Name</h3>
+
+            <p class="quantity">
+                Quantity: <span th:text="${order.quantity}"></span>
+            </p>
+
+            <p class="price">
+               Price: ₹<span th:text="${order.price}"></span>
+            </p>
+
+            <!-- Optional total -->
+            <p>
+                Total: ₹
+                <span th:text="${order.price * order.quantity}"></span>
+            </p>
+            <p>
+                OrderDate: ₹
+                <span th:text="${order.createdAt}"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
